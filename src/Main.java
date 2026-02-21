@@ -1,13 +1,27 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+    ArrayList<Integer> list = new ArrayList<>();
+    list.add(100);
+    list.add(200);
+    list.add(150);
+    list.add(300);
+    System.out.println(countResponseTimeRegressions(list));
+}
+public static int countResponseTimeRegressions(List<Integer> responseTimes) {
+    // Write your code here
+        if(responseTimes == null || responseTimes.isEmpty() ||
+                responseTimes.size()>1000)
+            return 0;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
+        int count=0;
+        long prevValues = 0;
+        for(int i =0; i < responseTimes.size(); i++){
+            if(responseTimes.get(i) >= 1 && (responseTimes.get(i) <= (1000*Math.pow(10,9))) && i != 0){
+                prevValues += responseTimes.get(i-1);
+                if(responseTimes.get(i) > (prevValues/i))
+                    count++;
+            }
+        }
+        return count;
 }
